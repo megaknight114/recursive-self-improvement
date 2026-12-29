@@ -34,9 +34,6 @@ Training exposure is logged separately. The primary contrast is sufficiently fit
 - Plot fixed reference-trace NLL mean/std as a style-sensitive diagnostic only. Per-problem binary error std is also available; neither is temporal/seed variance.
 - Report the observed finite-run difference, including negative or inconclusive outcomes. A positive held-out gap plus low joint fitting loss is empirical evidence consistent with a sequential cost in this system, not proof of the stationary theorem or of a global joint optimum.
 
-## Resources and provenance
-Reuse configured remote hosts and existing environments. Keep source snapshots, package versions, sampling seeds, fit histories, checkpoints, raw proposals/solutions, adopted records, and actual GPU telemetry. Write compute-use records only to the authorized usage database.
-
 ## Declared repair after the first main attempt
 
 The original main run imposed eight distinct questions within every round. It fully fitted rounds 1–3 but stopped while collecting round 4: 44 proposals contained only 5 distinct questions, all with first operand 879. No joint endpoint was reached. All raw outputs and fitted checkpoints remain archived in `main_run`; this is evidence of proposal concentration and of an overly restrictive collection stopping rule, not a completed sequential-price comparison.

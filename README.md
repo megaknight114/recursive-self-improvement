@@ -26,7 +26,7 @@ The 35-answer gap at round 20 depends on the endpoint. One round earlier the ord
 - [Yearbook](yearbook/RESULTS.md). Fixed-noise selection experiments continued to 16,384 rounds.
 - [Robot self-training](robot/PROTOCOL.md). In a reduced-budget MetaWorld handle-press pilot, sequential and pooled policies each succeeded on 16 of 30 starts. Each solved one start missed by the other. One training seed limits interpretation.
 
-The theory and pilots have different assumptions. The code preserves the training and analysis logic. Original models, demonstration files, per-round adapters, Yearbook features and third-party simulator assets must be supplied separately.
+The theory and pilots have different assumptions. The code preserves the training and analysis logic. Use only trusted model files and experiment configurations. The original training pipeline evaluates expressions in its local configuration. Original models, demonstration files, per-round adapters, Yearbook features and third-party simulator assets must be supplied separately.
 
 ## Check the archive
 

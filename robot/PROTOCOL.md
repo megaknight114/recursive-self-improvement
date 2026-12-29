@@ -25,13 +25,13 @@ Training used one fifth of the original epoch budget on an RTX 4090.
 - Reset audit: observations, joint positions and targets reproduced exactly even after intervening actions. Found and fixed legacy offscreen state synchronization: call sim.forward and select the current simulator's framebuffer before rendering. After switching among multiple simulators, mean pixel difference fell from about 8.11 to 0.000018 on the 0-255 scale. Tiny renderer rounding remains logged. Fixed-corpus fitting uses exact saved images.
 - Fixed-corpus supervised noise-prediction MSE at initial/all-online/pooled checkpoints, identical action windows and two common noise/timestep seeds. This is a fitting loss on realized experience, not population generalization or a likelihood.
 - EMA decay restarts at each training call as in the released workspace. The pooled comparator resets EMA decay at the same cumulative optimizer-step boundaries as the online stages. Additionally evaluate final-online and pooled raw parameters on the identical fixed objective.
-- Record parameters, steps, wall time, own CUDA allocator peak and shared-device telemetry. Do not attribute the other user's GPU memory/utilization to this job.
+- Runtime measurements distinguish process-level allocation from device-wide usage.
 
 Acceptance: actual process completion, dataset manifests/counts, finite loss, matched checkpoint/data provenance, held-out evaluations, plots and machine-readable results. If no successful online data are generated, report bootstrap failure and do not fabricate a pooled comparison.
 
 Implementation reload: initialization completed five epochs before the render fix. Its full checkpoint (weights, EMA, optimizer, 1,565 steps and 100,000 samples) is retained, and the remaining 25 epochs resume from it. Resumption re-seeds data/noise draws; it is not claimed bitwise equivalent to uninterrupted training. Online and pooled start from the identical resulting initial checkpoint.
 
-Physical microbatch increases from 8 to 32 after the other user's GPU jobs finished, while effective batches stay 64/30 and the model is unchanged. This reduces accumulation overhead. The initial profile describes microbatch 8; subsequent actual memory and throughput are logged separately.
+Physical microbatch increases from 8 to 32, while effective batches stay 64/30 and the model is unchanged. This reduces accumulation overhead. The initial profile describes microbatch 8; subsequent actual memory and throughput are logged separately.
 
 ## Bootstrap-calibrated follow-up
 
