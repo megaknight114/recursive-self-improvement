@@ -1,0 +1,29 @@
+{
+  "target": "handle-press",
+  "training_seeds": 1,
+  "heldout_states": 30,
+  "initial_successes": 7,
+  "sequential_successes": 16,
+  "pooled_successes": 16,
+  "sequential_only_successes": 1,
+  "pooled_only_successes": 1,
+  "paired_exact_mcnemar_p": 1.0,
+  "sequential_fixed_mse": 0.05489077317872888,
+  "pooled_fixed_mse": 0.055026689406128745,
+  "fixed_mse_gap": -0.00013591622739986264,
+  "fixed_mse_relative_gap": -0.002470005534890962,
+  "common_noise_gap_values": [
+    -0.00015757593563885813,
+    -0.00011425651916086021
+  ],
+  "raw_sequential_fixed_mse": 0.06012572893898373,
+  "raw_pooled_fixed_mse": 0.06000253537924935,
+  "raw_fixed_mse_gap": 0.0001231935597343775,
+  "adopted_trajectories": 73,
+  "online_steps": 6250,
+  "pooled_steps": 6250,
+  "online_window_exposures": 187000,
+  "pooled_window_exposures": 187000,
+  "interpretation": "Empirical finite-budget comparison on one realized corpus and one training seed; not a population-risk or asymptotic sequential-price estimate.",
+  "dashed_line": "Pooled uses the final five-round corpus; only the final online checkpoint is the same-data endpoint comparison."
+}
